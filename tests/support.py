@@ -63,6 +63,8 @@ def expect_request(
     *,
     query: Sequence[tuple[str, str]] = (),
     body: Any = NO_BODY,
+    content: bytes | None = None,
+    content_type: str | None = None,
     auth: str = "key",
     idempotency_header: str | None = None,
     accept: str = "application/json",
@@ -72,7 +74,11 @@ def expect_request(
     request = server.requests[0]
     assert (request.method, request.path) == (method, path)
     assert request.query == list(query)
-    if isinstance(body, NoBody):
+    if content is not None:
+        # A file body (a part of an upload) goes byte for byte, never as JSON.
+        assert request.body == content
+        assert request.headers["content-type"] == content_type
+    elif isinstance(body, NoBody):
         assert request.body == b""
         assert "content-type" not in request.headers
     else:

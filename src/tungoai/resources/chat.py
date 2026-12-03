@@ -381,6 +381,7 @@ class ChatResource:
         co: str,
         upload: str,
         n: str,
+        data: bytes,
         *,
         request_options: RequestOptions | None = None,
     ) -> ChatUploadPart:
@@ -396,12 +397,15 @@ class ChatResource:
             co: id компании, co_… — из GET /v1/companies
             upload: id загрузки (upl_…)
             n: Номер части с 0
+            data: The bytes of the body, sent exactly as given (Content-Type: application/octet-stream); a retry sends the same bytes.
             request_options: Per-request timeout, retries, headers and idempotency key.
         """
         return self._client.request(
             RequestSpec(
                 method="PUT",
                 path=f"/v1/companies/{path_segment('co', co)}/chat/uploads/{path_segment('upload', upload)}/parts/{path_segment('n', n)}",
+                content=bytes(data),
+                content_type="application/octet-stream",
             ),
             cast_to=ChatUploadPart,
             options=request_options,
@@ -992,6 +996,7 @@ class AsyncChatResource:
         co: str,
         upload: str,
         n: str,
+        data: bytes,
         *,
         request_options: RequestOptions | None = None,
     ) -> ChatUploadPart:
@@ -1007,12 +1012,15 @@ class AsyncChatResource:
             co: id компании, co_… — из GET /v1/companies
             upload: id загрузки (upl_…)
             n: Номер части с 0
+            data: The bytes of the body, sent exactly as given (Content-Type: application/octet-stream); a retry sends the same bytes.
             request_options: Per-request timeout, retries, headers and idempotency key.
         """
         return await self._client.request(
             RequestSpec(
                 method="PUT",
                 path=f"/v1/companies/{path_segment('co', co)}/chat/uploads/{path_segment('upload', upload)}/parts/{path_segment('n', n)}",
+                content=bytes(data),
+                content_type="application/octet-stream",
             ),
             cast_to=ChatUploadPart,
             options=request_options,

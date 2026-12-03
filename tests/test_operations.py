@@ -1054,17 +1054,29 @@ async def test_async_chat_delete_upload(async_client: AsyncTungo, server: MockSe
 
 def test_sync_chat_put_upload_part(sync_client: Tungo, server: MockServer) -> None:
     server.add("PUT", "/v1/companies/co%2F1/chat/uploads/upload%2F1/parts/n%2F1", reply("putCompanyChatUploadPart"))
-    result = sync_client.chat.put_upload_part("co/1", "upload/1", "n/1")
+    result = sync_client.chat.put_upload_part("co/1", "upload/1", "n/1", b"PK\x03\x04\x00\xff\xfe\x80")
     assert_type(result, ChatUploadPart)
-    expect_request(server, "PUT", "/v1/companies/co%2F1/chat/uploads/upload%2F1/parts/n%2F1")
+    expect_request(
+        server,
+        "PUT",
+        "/v1/companies/co%2F1/chat/uploads/upload%2F1/parts/n%2F1",
+        content=b"PK\x03\x04\x00\xff\xfe\x80",
+        content_type="application/octet-stream",
+    )
     expect_result(result, "putCompanyChatUploadPart")
 
 
 async def test_async_chat_put_upload_part(async_client: AsyncTungo, server: MockServer) -> None:
     server.add("PUT", "/v1/companies/co%2F1/chat/uploads/upload%2F1/parts/n%2F1", reply("putCompanyChatUploadPart"))
-    result = await async_client.chat.put_upload_part("co/1", "upload/1", "n/1")
+    result = await async_client.chat.put_upload_part("co/1", "upload/1", "n/1", b"PK\x03\x04\x00\xff\xfe\x80")
     assert_type(result, ChatUploadPart)
-    expect_request(server, "PUT", "/v1/companies/co%2F1/chat/uploads/upload%2F1/parts/n%2F1")
+    expect_request(
+        server,
+        "PUT",
+        "/v1/companies/co%2F1/chat/uploads/upload%2F1/parts/n%2F1",
+        content=b"PK\x03\x04\x00\xff\xfe\x80",
+        content_type="application/octet-stream",
+    )
     expect_result(result, "putCompanyChatUploadPart")
 
 
